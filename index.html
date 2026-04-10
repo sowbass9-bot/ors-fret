@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ORS FRET – Solutions Aériennes Mondiales</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy: #0a1628;
+  --navy-mid: #112240;
+  --navy-light: #1a3560;
+  --gold: #c9a84c;
+  --gold-light: #e8c97e;
+  --gold-pale: #f5e8c0;
+  --white: #ffffff;
+  --off-white: #f8f6f0;
+  --gray: #8a9ab5;
+  --text: #1a2540;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%;
+  height: 70px;
+  background: rgba(10,22,40,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 700;
+  color: var(--white); text-decoration: none;
+  letter-spacing: 2px;
+}
+.logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex; gap: 2rem; list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none; font-size: 0.85rem;
+  font-weight: 500; letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--navy) !important;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-weight: 600 !important;
+}
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 4px;
+}
+.hamburger span {
+  width: 24px; height: 2px;
+  background: var(--white); border-radius: 2px; display: block;
+}
+
+/* ── HERO ── */
+#accueil {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 100px 5% 60px;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 80% at 20% 80%, rgba(17,34,64,0.8) 0%, transparent 60%),
+    linear-gradient(135deg, #0a1628 0%, #112240 50%, #0d1e38 100%);
+}
+
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image:
+    linear-gradient(rgba(201,168,76,1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,1) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.plane-bg {
+  position: absolute; right: -2%; top: 50%;
+  transform: translateY(-50%);
+  font-size: 28rem; opacity: 0.04;
+  animation: floatPlane 8s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes floatPlane {
+  0%,100% { transform: translateY(-50%) translateX(0); }
+  50%      { transform: translateY(-53%) translateX(-20px); }
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 700px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold-light);
+  padding: 6px 16px; border-radius: 50px;
+  font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 700; line-height: 1.1;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s 0.15s ease both;
+}
+.hero-title .accent { color: var(--gold); display: block; }
+
+.hero-sub {
+  font-size: 1.05rem; font-weight: 300;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7; max-width: 560px;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.hero-btns {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.45s ease both;
+}
+
+.btn-gold {
+  background: var(--gold); color: var(--navy);
+  padding: 14px 30px; border: none; border-radius: 4px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem; font-weight: 600;
+  letter-spacing: 0.5px; cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+  display: inline-block;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent; color: var(--white);
+  padding: 14px 30px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 4px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem; font-weight: 500;
+  cursor: pointer; text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-block;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-stats {
+  display: flex; gap: 3rem; margin-top: 4rem;
+  animation: fadeUp 0.8s 0.6s ease both;
+}
+.stat { display: flex; flex-direction: column; gap: 4px; }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 700; color: var(--gold);
+}
+.stat-label {
+  font-size: 0.75rem; color: var(--gray);
+  letter-spacing: 1px; text-transform: uppercase;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTIONS ── */
+section { padding: 90px 5%; }
+
+.section-label {
+  display: inline-block; color: var(--gold);
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700; line-height: 1.2;
+  margin-bottom: 1.2rem;
+}
+
+.section-sub {
+  font-size: 1rem; font-weight: 300;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7; max-width: 580px;
+}
+
+.gold-line {
+  width: 50px; height: 3px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  border-radius: 2px; margin-bottom: 1.5rem;
+}
+
+/* ── SERVICES ── */
+#services { background: var(--off-white); }
+
+.services-header { text-align: center; margin-bottom: 4rem; }
+.services-header .section-title { color: var(--text); }
+.services-header .section-sub { color: #5a6a80; margin: 0 auto; }
+.services-header .gold-line { margin: 0 auto 1.5rem; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+}
+
+.service-card {
+  background: var(--white);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 8px; padding: 2rem;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(10,22,40,0.12);
+  border-color: rgba(201,168,76,0.4);
+}
+
+.service-icon {
+  width: 52px; height: 52px;
+  background: rgba(201,168,76,0.1);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 1.2rem;
+}
+.service-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem; font-weight: 700;
+  color: var(--text); margin-bottom: 0.6rem;
+}
+.service-desc { font-size: 0.9rem; color: #6a7a90; line-height: 1.6; }
+
+/* ── POURQUOI ── */
+#pourquoi { background: var(--navy-mid); position: relative; overflow: hidden; }
+#pourquoi::before {
+  content: ''; position: absolute; right: -10%; top: -20%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.why-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+  align-items: center; max-width: 1100px; margin: 0 auto;
+}
+
+.why-list { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
+.why-item {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: 1.2rem;
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+  transition: background 0.2s, border-color 0.2s;
+}
+.why-item:hover {
+  background: rgba(201,168,76,0.05);
+  border-color: rgba(201,168,76,0.25);
+}
+.why-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--gold);
+  line-height: 1; min-width: 30px;
+}
+.why-text h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 3px; }
+.why-text p  { font-size: 0.85rem; color: var(--gray); line-height: 1.5; }
+
+.why-visual { display: flex; flex-direction: column; gap: 1rem; }
+.why-box {
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 8px; padding: 1.5rem 2rem; text-align: center;
+}
+.why-box-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.why-box-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--gold);
+}
+.why-box-sub { font-size: 0.8rem; color: var(--gray); margin-top: 4px; }
+
+/* ── FRET ── */
+#fret { background: var(--navy); }
+.fret-layout { max-width: 1100px; margin: 0 auto; }
+.fret-intro {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+  margin-bottom: 4rem; align-items: start;
+}
+
+.prestations-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem; margin-bottom: 3rem;
+}
+.prestation-item {
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 1rem; border-radius: 6px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,168,76,0.1);
+  font-size: 0.88rem; color: rgba(255,255,255,0.8);
+}
+.prestation-item::before { content: '✈'; color: var(--gold); font-size: 0.9rem; }
+
+.engagements {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;
+}
+.engagement {
+  text-align: center; padding: 1.5rem 1rem;
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 8px; background: rgba(201,168,76,0.04);
+}
+.engagement-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.engagement-label { font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.8); }
+
+/* ── IMPORT/EXPORT ── */
+#import-export { background: var(--off-white); padding: 90px 5%; }
+.ie-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2rem; max-width: 1100px; margin: 0 auto;
+}
+.ie-card { border-radius: 10px; overflow: hidden; border: 1px solid rgba(201,168,76,0.2); }
+.ie-header { padding: 2rem 2rem 1.5rem; }
+.ie-header.import { background: var(--navy); }
+.ie-header.export  { background: var(--navy-mid); }
+.ie-tag {
+  display: inline-block;
+  background: rgba(201,168,76,0.15); color: var(--gold-light);
+  font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 50px; margin-bottom: 1rem;
+}
+.ie-header h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem; font-weight: 700; color: var(--white); margin-bottom: 0.7rem;
+}
+.ie-header p { font-size: 0.88rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+.ie-body {
+  background: var(--white); padding: 1.5rem 2rem;
+  list-style: none; display: flex; flex-direction: column; gap: 0.7rem;
+}
+.ie-body li {
+  display: flex; align-items: center; gap: 0.8rem;
+  font-size: 0.9rem; color: var(--text); padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+.ie-body li:last-child { border-bottom: none; }
+.ie-body li::before { content: '◆'; color: var(--gold); font-size: 0.5rem; flex-shrink: 0; }
+
+/* ── À PROPOS ── */
+#apropos { background: var(--navy-mid); }
+.apropos-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+  align-items: start; max-width: 1100px; margin: 0 auto;
+}
+.mission-box {
+  background: rgba(201,168,76,0.06);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 8px; padding: 2rem; margin-top: 2rem;
+}
+.mission-box h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 700; color: var(--gold); margin-bottom: 0.8rem;
+}
+.mission-box p { font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.7; }
+
+.valeurs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.valeur {
+  padding: 1.5rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: 8px; text-align: center; transition: background 0.2s;
+}
+.valeur:hover { background: rgba(201,168,76,0.06); }
+.valeur-icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+.valeur h4 { font-size: 0.9rem; font-weight: 600; color: var(--white); }
+
+.team-cards { display: flex; flex-direction: column; gap: 1rem; }
+.team-card {
+  display: flex; gap: 1rem; align-items: center;
+  padding: 1.2rem; border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,168,76,0.12);
+}
+.team-avatar {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: rgba(201,168,76,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+}
+.team-name { font-size: 0.95rem; font-weight: 600; }
+.team-role { font-size: 0.8rem; color: var(--gold); margin-top: 2px; }
+
+/* ── DEVIS ── */
+#devis { background: var(--off-white); }
+.devis-layout {
+  display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem;
+  align-items: start; max-width: 1100px; margin: 0 auto;
+}
+.devis-info h2 { color: var(--text); }
+.devis-info .section-sub { color: #5a6a80; }
+.devis-form {
+  background: var(--white); border-radius: 10px; padding: 2.5rem;
+  border: 1px solid rgba(201,168,76,0.2);
+  box-shadow: 0 8px 40px rgba(10,22,40,0.08);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-full { grid-column: 1 / -1; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+
+label {
+  font-size: 0.8rem; font-weight: 600;
+  color: var(--text); text-transform: uppercase; letter-spacing: 0.5px;
+}
+input, select, textarea {
+  padding: 10px 14px;
+  border: 1px solid rgba(10,22,40,0.15);
+  border-radius: 5px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem; color: var(--text);
+  background: var(--off-white);
+  transition: border-color 0.2s; outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+textarea { resize: vertical; min-height: 100px; }
+
+.submit-btn {
+  width: 100%; margin-top: 1.5rem;
+  background: var(--gold); color: var(--navy);
+  padding: 14px; border: none; border-radius: 5px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem; font-weight: 700;
+  letter-spacing: 0.5px; cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.submit-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* ── CONTACT ── */
+#contact { background: var(--navy); }
+.contact-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; max-width: 1100px; margin: 0 auto;
+}
+.contact-items { display: flex; flex-direction: column; gap: 1.2rem; }
+.contact-item {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  padding: 1.2rem;
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 8px; background: rgba(255,255,255,0.02);
+}
+.contact-icon {
+  width: 44px; height: 44px;
+  background: rgba(201,168,76,0.12); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.contact-label {
+  font-size: 0.72rem; color: var(--gold);
+  text-transform: uppercase; letter-spacing: 1px;
+  font-weight: 600; margin-bottom: 4px;
+}
+.contact-value { font-size: 0.9rem; color: rgba(255,255,255,0.85); line-height: 1.5; }
+.contact-value a { color: inherit; text-decoration: none; }
+.contact-value a:hover { color: var(--gold); }
+
+.hours-box {
+  background: rgba(201,168,76,0.06);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 10px; padding: 2rem;
+}
+.hours-box h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 700; color: var(--gold); margin-bottom: 1.5rem;
+}
+.hour-row {
+  display: flex; justify-content: space-between;
+  padding: 0.7rem 0; border-bottom: 1px solid rgba(201,168,76,0.1);
+  font-size: 0.9rem;
+}
+.hour-day { color: rgba(255,255,255,0.7); }
+.hour-time { color: var(--gold-light); font-weight: 500; }
+.urgence-badge {
+  display: flex; align-items: center; gap: 0.7rem;
+  margin-top: 1.2rem; padding: 0.8rem 1rem;
+  background: rgba(201,168,76,0.08);
+  border-radius: 6px; font-size: 0.85rem; color: rgba(255,255,255,0.8);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #060e1a; padding: 3rem 5% 2rem;
+  border-top: 1px solid rgba(201,168,76,0.15);
+}
+.footer-main {
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem; margin-bottom: 2.5rem;
+}
+.footer-brand .logo { font-size: 1.4rem; display: block; margin-bottom: 0.8rem; }
+.footer-brand p { font-size: 0.85rem; color: var(--gray); line-height: 1.7; max-width: 280px; }
+.footer-links h4, .footer-contact h4 {
+  font-size: 0.75rem; font-weight: 600; color: var(--gold);
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem;
+}
+.footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-links a { font-size: 0.85rem; color: var(--gray); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--white); }
+.footer-contact p { font-size: 0.85rem; color: var(--gray); line-height: 1.8; }
+.footer-contact a { color: var(--gray); text-decoration: none; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.8rem; color: var(--gray);
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; flex-direction: column;
+    position: absolute; top: 70px; left: 0; right: 0;
+    background: rgba(10,22,40,0.98);
+    padding: 1.5rem 5%; gap: 1rem;
+  }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+  .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  .why-layout, .apropos-layout, .contact-layout,
+  .devis-layout, .fret-intro, .ie-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .engagements { grid-template-columns: repeat(3, 1fr); }
+  .form-grid { grid-template-columns: 1fr; }
+  .footer-main { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .valeurs-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── SUCCESS ── */
+.success-msg {
+  display: none; text-align: center; padding: 2rem;
+  color: var(--gold); font-size: 1rem;
+}
+
+/* ── FADE-IN SCROLL ── */
+.fade-in {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#accueil">ORS <span>FRET</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#fret">Fret Aérien</a></li>
+    <li><a href="#import-export">Import / Export</a></li>
+    <li><a href="#apropos">À Propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#devis" class="nav-cta">Devis</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="plane-bg">✈</div>
+  <div class="hero-content">
+    <div class="hero-badge">✈ Solutions Aériennes Mondiales</div>
+    <h1 class="hero-title">
+      Votre partenaire pour le
+      <span class="accent">fret aérien international</span>
+    </h1>
+    <p class="hero-sub">
+      Nous organisons vos expéditions en import et export avec rapidité, sécurité et transparence,
+      grâce à un réseau professionnel de transitaires et compagnies aériennes.
+    </p>
+    <div class="hero-btns">
+      <a href="#devis" class="btn-gold">Demander un devis</a>
+      <a href="#contact" class="btn-outline">Nous contacter</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">7+</span>
+        <span class="stat-label">Compagnies partenaires</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Suivi en temps réel</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">24/7</span>
+        <span class="stat-label">Disponible urgences</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header fade-in">
+    <span class="section-label">Ce que nous faisons</span>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Nos Services</h2>
+    <p class="section-sub">Une gamme complète de solutions pour vos besoins en fret aérien international.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon">✈️</div>
+      <h3 class="service-title">Fret aérien import/export</h3>
+      <p class="service-desc">Gestion complète de vos expéditions internationales, de la prise en charge à la livraison finale.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">⚡</div>
+      <h3 class="service-title">Transport express</h3>
+      <p class="service-desc">Solutions urgentes pour vos cargaisons prioritaires avec des délais optimisés.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🛃</div>
+      <h3 class="service-title">Assistance douanière</h3>
+      <p class="service-desc">Accompagnement via nos partenaires spécialisés pour toutes les procédures douanières.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">📡</div>
+      <h3 class="service-title">Suivi en temps réel</h3>
+      <p class="service-desc">Visibilité complète sur vos expéditions à chaque étape du transport aérien.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🤝</div>
+      <h3 class="service-title">Coordination logistique</h3>
+      <p class="service-desc">Interface entre transitaires, compagnies aériennes et clients pour une logistique fluide.</p>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI -->
+<section id="pourquoi">
+  <div class="why-layout">
+    <div class="fade-in">
+      <span class="section-label">Nos atouts</span>
+      <div class="gold-line"></div>
+      <h2 class="section-title">Pourquoi choisir ORS FRET ?</h2>
+      <p class="section-sub">Une expertise reconnue au service de vos expéditions aériennes, avec un réseau solide et une approche personnalisée.</p>
+      <ul class="why-list" style="margin-top:2rem;">
+        <li class="why-item">
+          <span class="why-num">01</span>
+          <div class="why-text"><h4>Rapidité d'exécution</h4><p>Traitement et organisation de vos expéditions dans les meilleurs délais.</p></div>
+        </li>
+        <li class="why-item">
+          <span class="why-num">02</span>
+          <div class="why-text"><h4>Réseau international</h4><p>Partenariats avec transitaires certifiés et compagnies aériennes reconnues.</p></div>
+        </li>
+        <li class="why-item">
+          <span class="why-num">03</span>
+          <div class="why-text"><h4>Transparence des coûts</h4><p>Devis clairs et détaillés, sans frais cachés ni mauvaises surprises.</p></div>
+        </li>
+        <li class="why-item">
+          <span class="why-num">04</span>
+          <div class="why-text"><h4>Accompagnement personnalisé</h4><p>Un interlocuteur dédié pour chaque client, disponible 6 jours sur 7.</p></div>
+        </li>
+        <li class="why-item">
+          <span class="why-num">05</span>
+          <div class="why-text"><h4>Professionnels du fret aérien</h4><p>Fondée par des agents de fret expérimentés avec un expert sectoriel de renom.</p></div>
+        </li>
+      </ul>
+    </div>
+    <div class="why-visual fade-in">
+      <div class="why-box">
+        <div class="why-box-icon">🌍</div>
+        <div class="why-box-title">Couverture mondiale</div>
+        <div class="why-box-sub">Afrique · Europe · Asie · Amériques</div>
+      </div>
+      <div class="why-box">
+        <div class="why-box-icon">✈️</div>
+        <div class="why-box-title">7+ compagnies aériennes</div>
+        <div class="why-box-sub">Partenaires certifiés & reconnus</div>
+      </div>
+      <div class="why-box">
+        <div class="why-box-icon">📞</div>
+        <div class="why-box-title">Disponible 7j/7</div>
+        <div class="why-box-sub">Lun–Sam 8h–20h · Urgences Dimanche</div>
+      </div>
+      <a href="#devis" class="btn-gold" style="text-align:center;margin-top:0.5rem;">✈ Demander un devis gratuit</a>
+    </div>
+  </div>
+</section>
+
+<!-- FRET AÉRIEN -->
+<section id="fret">
+  <div class="fret-layout">
+    <div class="fret-intro fade-in">
+      <div>
+        <span class="section-label">Notre cœur de métier</span>
+        <div class="gold-line"></div>
+        <h2 class="section-title">Fret aérien international fiable et performant</h2>
+      </div>
+      <div>
+        <p class="section-sub">ORS FRET assure la gestion complète de vos expéditions aériennes, de la réservation cargo à la livraison finale. Nous travaillons avec des transitaires certifiés et des compagnies aériennes reconnues pour garantir rapidité, sécurité et efficacité.</p>
+      </div>
+    </div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--gold);margin-bottom:1.5rem;">Nos prestations en fret aérien</h3>
+    <div class="prestations-grid fade-in">
+      <div class="prestation-item">Organisation d'expéditions import/export</div>
+      <div class="prestation-item">Transport express</div>
+      <div class="prestation-item">Réservation d'espace cargo</div>
+      <div class="prestation-item">Gestion documentaire (AWB)</div>
+      <div class="prestation-item">Assistance douanière via partenaires</div>
+      <div class="prestation-item">Suivi en temps réel</div>
+      <div class="prestation-item">Coordination compagnies aériennes</div>
+    </div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--gold);margin-bottom:1.5rem;">Nos engagements</h3>
+    <div class="engagements fade-in">
+      <div class="engagement"><div class="engagement-icon">⏱</div><div class="engagement-label">Délais optimisés</div></div>
+      <div class="engagement"><div class="engagement-icon">🔒</div><div class="engagement-label">Sécurité maximale</div></div>
+      <div class="engagement"><div class="engagement-icon">💬</div><div class="engagement-label">Communication claire</div></div>
+      <div class="engagement"><div class="engagement-icon">📡</div><div class="engagement-label">Suivi constant</div></div>
+      <div class="engagement"><div class="engagement-icon">💰</div><div class="engagement-label">Tarifs compétitifs</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPORT / EXPORT -->
+<section id="import-export">
+  <div style="text-align:center;margin-bottom:3rem;" class="fade-in">
+    <span class="section-label">Nos solutions</span>
+    <div class="gold-line" style="margin:0 auto 1.5rem;"></div>
+    <h2 class="section-title" style="color:var(--text);">Import & Export Aérien</h2>
+  </div>
+  <div class="ie-grid">
+    <div class="ie-card fade-in">
+      <div class="ie-header import">
+        <span class="ie-tag">📦 Import</span>
+        <h3>Solutions d'importation aérienne</h3>
+        <p>Nous facilitons l'arrivée de vos marchandises depuis l'étranger grâce à une coordination complète avec nos partenaires transitaires et nos contacts dans les compagnies aériennes.</p>
+      </div>
+      <ul class="ie-body">
+        <li>Coordination avec expéditeurs étrangers</li>
+        <li>Vérification documentaire à l'arrivée</li>
+        <li>Suivi du départ à l'arrivée</li>
+        <li>Assistance douanière via partenaires</li>
+        <li>Livraison finale selon demande</li>
+      </ul>
+    </div>
+    <div class="ie-card fade-in">
+      <div class="ie-header export">
+        <span class="ie-tag">🚚 Export</span>
+        <h3>Expéditions aériennes à l'export</h3>
+        <p>ORS FRET prend en charge vos envois à l'export avec une gestion rigoureuse des formalités et une coordination complète avec les compagnies aériennes partenaires.</p>
+      </div>
+      <ul class="ie-body">
+        <li>Préparation des expéditions</li>
+        <li>Réservation cargo auprès des compagnies</li>
+        <li>Gestion des documents d'exportation</li>
+        <li>Dépôt à l'aéroport</li>
+        <li>Suivi jusqu'à la destination finale</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos">
+  <div class="apropos-layout">
+    <div class="fade-in">
+      <span class="section-label">Qui sommes-nous</span>
+      <div class="gold-line"></div>
+      <h2 class="section-title">À propos de ORS FRET</h2>
+      <p class="section-sub">ORS FRET est une entreprise spécialisée dans le fret aérien, fondée par un agent de fret expérimenté et un responsable commercial en import/export. Nous collaborons avec un transitaire professionnel et un expert du secteur aérien, responsable de plusieurs compagnies aériennes, afin d'offrir un service fiable et performant.</p>
+      <div class="mission-box">
+        <h4>🎯 Notre mission</h4>
+        <p>Rendre le fret aérien accessible, rapide et transparent pour les entreprises africaines et internationales.</p>
+      </div>
+    </div>
+    <div class="fade-in">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--gold);margin-bottom:1.5rem;">Notre équipe</h3>
+      <div class="team-cards" style="margin-bottom:2rem;">
+        <div class="team-card">
+          <div class="team-avatar">✈️</div>
+          <div>
+            <div class="team-name">PDG & Agent de fret aérien</div>
+            <div class="team-role">Direction générale & expertise opérationnelle</div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">🌍</div>
+          <div>
+            <div class="team-name">Responsable commercial Import/Export</div>
+            <div class="team-role">Développement commercial & relation clients</div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">🛃</div>
+          <div>
+            <div class="team-name">Transitaire partenaire certifié</div>
+            <div class="team-role">Transport logistique & formalités douanières</div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">🏢</div>
+          <div>
+            <div class="team-name">Expert sectoriel aérien</div>
+            <div class="team-role">Responsable de 7 compagnies aériennes · Conseiller</div>
+          </div>
+        </div>
+      </div>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--gold);margin-bottom:1rem;">Nos valeurs</h3>
+      <div class="valeurs-grid">
+        <div class="valeur"><div class="valeur-icon">🏆</div><h4>Professionnalisme</h4></div>
+        <div class="valeur"><div class="valeur-icon">🤝</div><h4>Fiabilité</h4></div>
+        <div class="valeur"><div class="valeur-icon">💡</div><h4>Transparence</h4></div>
+        <div class="valeur"><div class="valeur-icon">⚡</div><h4>Réactivité</h4></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVIS -->
+<section id="devis">
+  <div class="devis-layout">
+    <div class="devis-info fade-in">
+      <span class="section-label">Obtenir un tarif</span>
+      <div class="gold-line"></div>
+      <h2 class="section-title" style="color:var(--text);">Demander un devis</h2>
+      <p class="section-sub">Remplissez le formulaire ci-contre et nous vous répondons dans les plus brefs délais avec une offre personnalisée.</p>
+      <div style="margin-top:2rem;display:flex;flex-direction:column;gap:0.8rem;">
+        <div style="display:flex;gap:0.8rem;align-items:center;color:#5a6a80;font-size:0.88rem;">
+          <span style="color:var(--gold);font-size:1.1rem;">✓</span> Réponse sous 24h ouvrées
+        </div>
+        <div style="display:flex;gap:0.8rem;align-items:center;color:#5a6a80;font-size:0.88rem;">
+          <span style="color:var(--gold);font-size:1.1rem;">✓</span> Devis gratuit et sans engagement
+        </div>
+        <div style="display:flex;gap:0.8rem;align-items:center;color:#5a6a80;font-size:0.88rem;">
+          <span style="color:var(--gold);font-size:1.1rem;">✓</span> Tarifs compétitifs & transparents
+        </div>
+      </div>
+    </div>
+    <div class="devis-form fade-in">
+      <div class="form-grid" id="devisForm">
+        <div class="form-group">
+          <label>Nom complet *</label>
+          <input type="text" id="f-nom" placeholder="Votre nom"/>
+        </div>
+        <div class="form-group">
+          <label>Entreprise</label>
+          <input type="text" id="f-entreprise" placeholder="Nom de votre entreprise"/>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="f-email" placeholder="votre@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="tel" id="f-tel" placeholder="+221 XX XXX XX XX"/>
+        </div>
+        <div class="form-group">
+          <label>Type d'expédition *</label>
+          <select id="f-type">
+            <option value="">Sélectionner...</option>
+            <option>Import</option>
+            <option>Export</option>
+            <option>Import & Export</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nature de la marchandise *</label>
+          <input type="text" id="f-nature" placeholder="Ex : électronique, textile..."/>
+        </div>
+        <div class="form-group">
+          <label>Poids estimé (kg)</label>
+          <input type="number" id="f-poids" placeholder="Ex : 500" min="0"/>
+        </div>
+        <div class="form-group">
+          <label>Dimensions (cm)</label>
+          <input type="text" id="f-dims" placeholder="L x l x H"/>
+        </div>
+        <div class="form-group form-full">
+          <label>Destination / Origine *</label>
+          <input type="text" id="f-dest" placeholder="Ex : Dakar → Paris"/>
+        </div>
+        <div class="form-group form-full">
+          <label>Date souhaitée</label>
+          <input type="date" id="f-date"/>
+        </div>
+        <div class="form-group form-full">
+          <label>Message complémentaire</label>
+          <textarea id="f-msg" placeholder="Informations supplémentaires..."></textarea>
+        </div>
+      </div>
+      <div class="success-msg" id="successMsg">
+        ✅ Votre demande a bien été envoyée ! Nous vous contacterons très prochainement.
+      </div>
+      <button class="submit-btn" onclick="submitDevis()">✈ Envoyer ma demande</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-layout">
+    <div class="fade-in">
+      <span class="section-label">Joignez-nous</span>
+      <div class="gold-line"></div>
+      <h2 class="section-title">Contactez-nous</h2>
+      <p class="section-sub" style="margin-bottom:2rem;">Notre équipe est disponible du lundi au samedi pour répondre à toutes vos questions.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">
+              <a href="mailto:orsfret82@gmail.com">orsfret82@gmail.com</a><br/>
+              <a href="mailto:sowrassoul82@gmail.com">sowrassoul82@gmail.com</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Téléphone</div>
+            <div class="contact-value">
+              <a href="tel:+221773296724">+221 77 329 67 24</a><br/>
+              <a href="tel:+221786727803">+221 78 672 78 03</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Adresse</div>
+            <div class="contact-value">Cité Fadia, Guentaba 2 – N°112<br/>Dakar, Sénégal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hours-box fade-in">
+      <h3>🕐 Nos horaires</h3>
+      <div class="hour-row">
+        <span class="hour-day">Lundi – Vendredi</span>
+        <span class="hour-time">8h00 – 20h00</span>
+      </div>
+      <div class="hour-row">
+        <span class="hour-day">Samedi</span>
+        <span class="hour-time">8h00 – 20h00</span>
+      </div>
+      <div class="hour-row">
+        <span class="hour-day">Dimanche</span>
+        <span class="hour-time">Urgences uniquement</span>
+      </div>
+      <div class="urgence-badge">
+        🚨 <span>Pour toute urgence le dimanche, contactez-nous directement par téléphone.</span>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <a href="#devis" class="btn-gold" style="display:block;text-align:center;">✈ Demander un devis</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a class="logo" href="#accueil">ORS <span style="color:var(--gold)">FRET</span></a>
+      <p>Solutions de fret aérien international. Rapidité, sécurité et transparence pour toutes vos expéditions en Afrique et dans le monde.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#services">Nos services</a></li>
+        <li><a href="#fret">Fret aérien</a></li>
+        <li><a href="#import-export">Import / Export</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#devis">Demander un devis</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>
+        <a href="mailto:orsfret82@gmail.com">orsfret82@gmail.com</a><br/>
+        <a href="tel:+221773296724">+221 77 329 67 24</a><br/>
+        Cité Fadia, Guentaba 2 – N°112<br/>
+        Dakar, Sénégal
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ORS FRET – Tous droits réservés</span>
+    <span>Solutions Aériennes Mondiales ✈</span>
+  </div>
+</footer>
+
+<!-- BOUTON WHATSAPP -->
+<a href="https://wa.me/221773296724" target="_blank" rel="noopener"
+   style="position:fixed;bottom:24px;right:24px;z-index:9999;
+          background:#25D366;color:#fff;width:56px;height:56px;
+          border-radius:50%;display:flex;align-items:center;
+          justify-content:center;font-size:1.5rem;text-decoration:none;
+          box-shadow:0 4px 16px rgba(37,211,102,0.4);"
+   title="Contacter sur WhatsApp">💬</a>
+
+<script>
+/* ── EMAILJS INIT ── */
+(function(){
+  emailjs.init("zE8_L-5U8ZvPYB3hS");
+})();
+
+/* ── MENU MOBILE ── */
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+document.querySelectorAll('.nav-links a').forEach(function(a) {
+  a.addEventListener('click', function() {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+/* ── FORMULAIRE DEVIS ── */
+function submitDevis() {
+  var nom    = document.getElementById('f-nom').value.trim();
+  var email  = document.getElementById('f-email').value.trim();
+  var type   = document.getElementById('f-type').value;
+  var nature = document.getElementById('f-nature').value.trim();
+  var dest   = document.getElementById('f-dest').value.trim();
+
+  /* Validation corrigée en une seule condition propre */
+  if (!nom || !email || !email.includes('@') || !type || !nature || !dest) {
+    alert('Veuillez remplir tous les champs obligatoires (*) avec un email valide.');
+    return;
+  }
+
+  var entreprise = document.getElementById('f-entreprise').value.trim();
+  var tel        = document.getElementById('f-tel').value.trim();
+  var poids      = document.getElementById('f-poids').value.trim();
+  var dims       = document.getElementById('f-dims').value.trim();
+  var date       = document.getElementById('f-date').value;
+  var msg        = document.getElementById('f-msg').value.trim();
+
+  /* Envoi via EmailJS */
+  emailjs.send("service_jx6mabi", "template_jnv866r", {
+    nom:        nom,
+    email:      email,
+    entreprise: entreprise,
+    tel:        tel,
+    type:       type,
+    nature:     nature,
+    dest:       dest,
+    poids:      poids,
+    dims:       dims,
+    date:       date,
+    message:    msg
+  })
+  .then(function() {
+    document.getElementById('devisForm').style.display  = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+    document.querySelector('.submit-btn').style.display = 'none';
+  })
+  .catch(function() {
+    alert("Erreur lors de l'envoi. Vérifiez votre connexion ou la configuration EmailJS.");
+  });
+
+} /* ← fermeture correcte de submitDevis() */
+
+/* ── ANIMATIONS AU SCROLL ── */
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(function(el) {
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
